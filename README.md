@@ -1,6 +1,6 @@
-# Sentinel AI
+# Mentat
 
-Sentinel AI is a production-grade desktop AI operating system foundation. It is local-first, modular, and prepared for autonomous workspace capabilities, but this initial foundation intentionally does not implement AI behavior yet.
+Mentat is a production-grade desktop AI operating system foundation. It is local-first, modular, and prepared for autonomous workspace capabilities, but this initial foundation intentionally does not implement AI behavior yet.
 
 ## Stack
 
@@ -14,7 +14,7 @@ Sentinel AI is a production-grade desktop AI operating system foundation. It is 
 ## Quick Start
 
 ```powershell
-cd sentinel-ai
+cd Mentat
 .\scripts\setup_windows.ps1
 .\.venv\Scripts\Activate.ps1
 uvicorn backend.main:app --reload
@@ -23,14 +23,14 @@ uvicorn backend.main:app --reload
 In another terminal:
 
 ```powershell
-cd sentinel-ai\frontend
+cd Mentat\frontend
 npm run dev
 ```
 
 Linux/macOS:
 
 ```bash
-cd sentinel-ai
+cd Mentat
 ./scripts/setup_linux.sh
 source .venv/bin/activate
 uvicorn backend.main:app --reload
