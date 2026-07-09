@@ -1,0 +1,17 @@
+index_roots:
+  - docs
+  - backend
+supported_extensions:
+  - .pdf
+  - .md
+  - .txt
+  - .docx
+  - .py
+  - .js
+  - .ts
+  - .tsx
+  - .json
+  - .csv
+recursive: true
+watch_files: false
+incremental: true

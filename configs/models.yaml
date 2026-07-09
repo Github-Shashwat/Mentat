@@ -1,0 +1,41 @@
+models:
+  - id: qwen3
+    display_name: Qwen3
+    provider: ollama
+    model: qwen3:4b
+    family: qwen
+    context_length: 32768
+    temperature: 0.4
+    timeout_seconds: 120
+    enabled: true
+    description: General reasoning model for local autonomous workspace tasks.
+  - id: gemma3
+    display_name: Gemma3
+    provider: ollama
+    model: gemma3
+    family: gemma
+    context_length: 8192
+    temperature: 0.5
+    timeout_seconds: 120
+    enabled: true
+    description: Efficient local assistant model for everyday work.
+  - id: phi4-mini
+    display_name: Phi-4 Mini
+    provider: ollama
+    model: phi4-mini
+    family: phi
+    context_length: 4096
+    temperature: 0.3
+    timeout_seconds: 90
+    enabled: true
+    description: Compact model for fast local responses.
+  - id: llama3.2
+    display_name: Llama 3.2
+    provider: ollama
+    model: llama3.2
+    family: llama
+    context_length: 8192
+    temperature: 0.5
+    timeout_seconds: 120
+    enabled: true
+    description: Balanced local chat and reasoning model.

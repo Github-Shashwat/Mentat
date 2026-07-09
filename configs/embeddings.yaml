@@ -1,0 +1,6 @@
+provider: ollama
+model: nomic-embed-text
+base_url: http://127.0.0.1:11434
+timeout_seconds: 30
+fallback_to_local: true
+dimensions: 64

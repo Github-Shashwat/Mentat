@@ -1,0 +1,9 @@
+store_path: data/memory/memory.json
+chroma_path: data/memory/chroma
+collection_name: sentinel_memory
+default_expiration_days: 180
+working_memory_limit: 50
+consolidation:
+  max_task_observations: 20
+  duplicate_similarity_threshold: 0.96
+  low_value_importance_threshold: 0.15

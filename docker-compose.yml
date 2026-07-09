@@ -1,0 +1,17 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env.example
+    environment:
+      SENTINEL_API_HOST: 0.0.0.0
+      SENTINEL_DATABASE_URL: sqlite:///./data/sentinel.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - sentinel_data:/app/data
+
+volumes:
+  sentinel_data:
