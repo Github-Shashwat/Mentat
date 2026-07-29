@@ -1,1 +1,1 @@
-"""Sentinel AI backend package."""
+"""Mentat backend package."""

@@ -12,6 +12,8 @@ from backend.utils.logging import get_logger
 
 
 class OllamaProvider:
+    """Local Ollama provider for chat and token streaming."""
+
     name = "ollama"
 
     def __init__(self, base_url: str, timeout_seconds: float) -> None:
@@ -21,6 +23,8 @@ class OllamaProvider:
         self._logger = get_logger(__name__)
 
     async def is_available(self) -> bool:
+        """Return whether the configured Ollama server responds to `/api/tags`."""
+
         try:
             async with httpx.AsyncClient(timeout=2.0) as client:
                 response = await client.get(f"{self._base_url}/api/tags")
@@ -35,6 +39,8 @@ class OllamaProvider:
         options: GenerationOptions,
         cancellation_token: CancellationToken,
     ) -> str:
+        """Collect a streamed Ollama response into one text result."""
+
         parts: list[str] = []
         async for token in self.stream_generate(model, messages, options, cancellation_token):
             parts.append(token)
@@ -47,6 +53,8 @@ class OllamaProvider:
         options: GenerationOptions,
         cancellation_token: CancellationToken,
     ) -> AsyncIterator[str]:
+        """Yield text tokens from Ollama using chat API with generate fallback."""
+
         if not await self.is_available():
             raise ProviderUnavailableError("Ollama is not running at the configured base URL")
 

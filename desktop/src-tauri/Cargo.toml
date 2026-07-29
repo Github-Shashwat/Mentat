@@ -1,8 +1,8 @@
 [package]
-name = "sentinel-ai"
+name = "mentat"
 version = "0.1.0"
-description = "Sentinel AI desktop shell"
-authors = ["Sentinel AI"]
+description = "Mentat desktop shell"
+authors = ["Mentat"]
 edition = "2021"
 
 [build-dependencies]

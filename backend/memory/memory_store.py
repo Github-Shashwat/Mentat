@@ -20,7 +20,7 @@ class MemoryStore:
         self,
         path: Path | None = None,
         chroma_path: Path | None = None,
-        collection_name: str = "sentinel_memory",
+        collection_name: str = "mentat_memory",
     ) -> None:
         self._path = path or PROJECT_ROOT / "data" / "memory" / "memory.json"
         self._data = self._load()

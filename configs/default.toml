@@ -1,5 +1,5 @@
 [app]
-name = "Sentinel AI"
+name = "Mentat"
 environment = "development"
 
 [api]
@@ -7,7 +7,7 @@ host = "127.0.0.1"
 port = 8000
 
 [database]
-url = "sqlite:///./data/sentinel.db"
+url = "sqlite:///./data/mentat.db"
 
 [logging]
 level = "INFO"

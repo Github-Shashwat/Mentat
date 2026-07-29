@@ -10,4 +10,4 @@ def test_health_endpoint() -> None:
     assert response.status_code == 200
     payload = response.json()
     assert payload["status"] == "ok"
-    assert payload["service"] == "Sentinel AI"
+    assert payload["service"] == "Mentat"

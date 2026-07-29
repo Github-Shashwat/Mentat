@@ -31,7 +31,7 @@ class Planner:
                 tool_input={
                     "action": "write",
                     "path": report_path_for_goal(goal),
-                    "content": f"# Sentinel Report\n\nGoal: {goal}\n\nGenerated from observations.",
+                    "content": f"# Mentat Report\n\nGoal: {goal}\n\nGenerated from observations.",
                 },
                 dependencies=[read_step.id],
                 expected_output="Markdown report file",

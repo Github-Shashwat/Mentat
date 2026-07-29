@@ -2,5 +2,5 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
         .run(tauri::generate_context!())
-        .expect("error while running Sentinel AI desktop shell");
+        .expect("error while running Mentat desktop shell");
 }

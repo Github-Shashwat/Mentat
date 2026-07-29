@@ -19,5 +19,5 @@ def extract_folder_hint(goal: str) -> str:
 
 def report_path_for_goal(goal: str) -> str:
     if "report" in goal.lower():
-        return str(Path("reports") / "sentinel-report.md")
+        return str(Path("reports") / "mentat-report.md")
     return str(Path("reports") / "task-output.md")

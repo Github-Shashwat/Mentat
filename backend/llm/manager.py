@@ -23,6 +23,8 @@ from backend.utils.logging import get_logger
 
 
 class LLMManager:
+    """Coordinates model selection, context assembly, providers, and streaming."""
+
     def __init__(
         self,
         providers: dict[str, LLMProvider],
@@ -41,18 +43,26 @@ class LLMManager:
         self._logger = get_logger(__name__)
 
     async def list_models(self) -> list[ModelInfo]:
+        """Return every configured model from the registry."""
+
         return self._models.list_models()
 
     async def selected_model(self) -> ModelInfo:
+        """Return the currently selected default model."""
+
         return self._models.selected()
 
     async def select_model(self, model_id: str) -> ModelInfo:
+        """Select a model by id and publish the model-loaded event."""
+
         model = await self._models.select(model_id)
         await self._events.publish(Event(name=MODEL_LOADED, payload={"model_id": model.id}))
         self._logger.info("model_loaded", extra={"model_id": model.id, "provider": model.provider})
         return model
 
     async def chat(self, request: GenerationRequest) -> GenerationResult:
+        """Run a non-streaming chat completion and persist the exchange."""
+
         started = time.perf_counter()
         token = CancellationToken()
         session = await self._sessions.ensure_session(request.session_id)
@@ -82,6 +92,8 @@ class LLMManager:
         request: GenerationRequest,
         generation_id: str | None = None,
     ) -> AsyncIterator[StreamChunk]:
+        """Stream a chat completion and persist the final assistant message."""
+
         generation_id = generation_id or str(uuid4())
         token = self._streaming.create_token(generation_id)
         session = await self._sessions.ensure_session(request.session_id)
@@ -111,6 +123,8 @@ class LLMManager:
             )
 
     def cancel(self, generation_id: str) -> None:
+        """Cancel an in-flight streaming generation by id."""
+
         self._streaming.cancel(generation_id)
 
     def _resolve_model(self, model_id: str | None) -> ModelInfo:

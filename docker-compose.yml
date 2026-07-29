@@ -6,12 +6,12 @@ services:
     env_file:
       - .env.example
     environment:
-      SENTINEL_API_HOST: 0.0.0.0
-      SENTINEL_DATABASE_URL: sqlite:///./data/sentinel.db
+      MENTAT_API_HOST: 0.0.0.0
+      MENTAT_DATABASE_URL: sqlite:///./data/mentat.db
     ports:
       - "8000:8000"
     volumes:
-      - sentinel_data:/app/data
+      - mentat_data:/app/data
 
 volumes:
-  sentinel_data:
+  mentat_data:

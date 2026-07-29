@@ -12,6 +12,8 @@ SettingsDep = Annotated[Settings, Depends(settings_dependency)]
 
 
 class HealthResponse(BaseModel):
+    """Health payload returned by `/api/health`."""
+
     status: str
     service: str
     environment: str
@@ -20,6 +22,8 @@ class HealthResponse(BaseModel):
 
 @health_router.get("/health", response_model=HealthResponse)
 async def health(settings: SettingsDep) -> HealthResponse:
+    """Return service identity and liveness metadata."""
+
     return HealthResponse(
         status="ok",
         service=settings.app_name,

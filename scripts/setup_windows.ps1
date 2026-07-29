@@ -20,4 +20,4 @@ Push-Location frontend
 npm install
 Pop-Location
 
-Write-Host "Sentinel AI setup complete."
+Write-Host "Mentat setup complete."

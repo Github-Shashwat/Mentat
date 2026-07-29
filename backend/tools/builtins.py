@@ -361,7 +361,7 @@ class NotificationTool(Tool):
         version="1.0.0",
         parameters={"title": "Notification title", "message": "Notification message"},
         permissions=[permission("notification.send", "Send desktop notifications", RiskLevel.LOW)],
-        examples=[{"title": "Sentinel AI", "message": "Task complete"}],
+        examples=[{"title": "Mentat", "message": "Task complete"}],
     )
 
     async def execute(self, context: ToolContext, request: ToolExecutionRequest) -> ToolResult:

@@ -13,4 +13,4 @@ fi
 cd frontend
 npm install
 
-echo "Sentinel AI setup complete."
+echo "Mentat setup complete."

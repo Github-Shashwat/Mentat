@@ -16,15 +16,19 @@ from backend.utils.logging import configure_logging, get_logger
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Initialize and tear down process-wide backend services."""
+
     settings = get_settings()
     configure_logging(settings)
     initialize_database(settings)
-    get_logger(__name__).info("sentinel_backend_started", extra={"environment": settings.env})
+    get_logger(__name__).info("mentat_backend_started", extra={"environment": settings.env})
     yield
-    get_logger(__name__).info("sentinel_backend_stopped")
+    get_logger(__name__).info("mentat_backend_stopped")
 
 
 def create_app() -> FastAPI:
+    """Create the FastAPI application with all Mentat routers registered."""
+
     settings = get_settings()
     app = FastAPI(
         title=settings.app_name,

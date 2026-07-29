@@ -1,6 +1,6 @@
 store_path: data/memory/memory.json
 chroma_path: data/memory/chroma
-collection_name: sentinel_memory
+collection_name: mentat_memory
 default_expiration_days: 180
 working_memory_limit: 50
 consolidation:

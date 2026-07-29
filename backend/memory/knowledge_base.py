@@ -13,9 +13,9 @@ class KnowledgeBase:
         return self._graph
 
     def add_file(self, path: Path, technologies: list[str]) -> None:
-        project_id = "project:sentinel-ai"
+        project_id = "project:mentat"
         file_id = f"file:{path.as_posix()}"
-        self._upsert_node(KnowledgeNode(id=project_id, label="Sentinel AI", kind="project"))
+        self._upsert_node(KnowledgeNode(id=project_id, label="Mentat", kind="project"))
         self._upsert_node(
             KnowledgeNode(
                 id=file_id,

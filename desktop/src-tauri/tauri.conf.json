@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Sentinel AI",
+  "productName": "Mentat",
   "version": "0.1.0",
-  "identifier": "ai.sentinel.desktop",
+  "identifier": "ai.mentat.desktop",
   "build": {
     "beforeDevCommand": "cd ../../frontend && npm run dev",
     "beforeBuildCommand": "cd ../../frontend && npm run build",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Sentinel AI",
+        "title": "Mentat",
         "width": 1200,
         "height": 800,
         "minWidth": 900,

@@ -17,17 +17,23 @@ from backend.utils.logging import get_logger
 
 
 class StreamingManager:
+    """Tracks streaming lifecycles, cancellation tokens, and token events."""
+
     def __init__(self, events: EventBus = event_bus) -> None:
         self._events = events
         self._cancellations: dict[str, CancellationToken] = {}
         self._logger = get_logger(__name__)
 
     def create_token(self, generation_id: str) -> CancellationToken:
+        """Create and register a cancellation token for a generation."""
+
         token = CancellationToken()
         self._cancellations[generation_id] = token
         return token
 
     def cancel(self, generation_id: str) -> None:
+        """Request cancellation for a generation if it is still active."""
+
         token = self._cancellations.get(generation_id)
         if token is not None:
             token.cancel()
@@ -39,6 +45,8 @@ class StreamingManager:
         model_id: str,
         source: AsyncIterator[str],
     ) -> AsyncIterator[StreamChunk]:
+        """Wrap provider tokens with lifecycle events and structured stream chunks."""
+
         started = time.perf_counter()
         token_count = 0
         await self._events.publish(

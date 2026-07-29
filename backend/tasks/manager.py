@@ -9,6 +9,8 @@ from backend.workflows.executor import WorkflowEngine
 
 
 class TaskManager:
+    """Creates, runs, lists, and cancels autonomous task records."""
+
     def __init__(
         self,
         workflow_engine: WorkflowEngine,
@@ -22,12 +24,18 @@ class TaskManager:
         self._cancelled: set[str] = set()
 
     def list_tasks(self) -> list[TaskRecord]:
+        """Return known tasks from persistent task history."""
+
         return self._history.list()
 
     def get_task(self, task_id: str) -> TaskRecord:
+        """Return a task by id or raise when it is unknown."""
+
         return self._history.get(task_id)
 
     async def create_task(self, request: TaskRequest) -> TaskRecord:
+        """Create a task record and run it through the workflow engine."""
+
         task = TaskRecord(
             goal=request.goal,
             approved=request.approved,
@@ -40,6 +48,8 @@ class TaskManager:
         return result
 
     async def run_task(self, task_id: str) -> TaskRecord:
+        """Execute an existing task unless it has already been cancelled."""
+
         task = self.get_task(task_id)
         if task.id in self._cancelled:
             task.status = TaskStatus.CANCELLED
@@ -53,6 +63,8 @@ class TaskManager:
         return result
 
     async def cancel(self, task_id: str) -> TaskRecord:
+        """Mark a task cancelled and cancel the running asyncio task if present."""
+
         self._cancelled.add(task_id)
         running = self._running.get(task_id)
         if running is not None:
