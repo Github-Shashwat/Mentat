@@ -46,7 +46,7 @@ flowchart LR
   Memory --> Chroma["ChromaDB"]
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for deeper diagrams and request flows.
+See [docs/ARCHITECTURE.md](docs/architecture.md) for deeper diagrams and request flows.
 
 ## Folder Structure
 
